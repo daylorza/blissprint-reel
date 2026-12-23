@@ -1,0 +1,19 @@
+Install the "blissprint-reel" Agent Skill on my machine and verify all local dependencies.
+
+1. LOCATE THE SKILL: Find the `blissprint-reel` folder (either here in the workspace, in `~/Downloads`, or unzipped from `blissprint-reel.zip`) containing `SKILL.md` whose header says `name: blissprint-reel`.
+
+2. INSTALL IT ACROSS MY AGENTS:
+   - Copy `blissprint-reel` to `~/.agents/skills/blissprint-reel` (backing up any existing copy with today's date first).
+   - If `~/.claude/skills` exists, symlink `~/.claude/skills/blissprint-reel -> ~/.agents/skills/blissprint-reel`.
+   - If `~/.codex/skills` exists, symlink `~/.codex/skills/blissprint-reel -> ~/.agents/skills/blissprint-reel`.
+   - Run `chmod +x ~/.agents/skills/blissprint-reel/scripts/*.sh`.
+
+3. CHECK DEPENDENCIES:
+   Run `bash ~/.agents/skills/blissprint-reel/scripts/doctor.sh`.
+   Report which free local tools are ready (ffmpeg, ffprobe, python3, node, hyperframes, whisper-cli, ggml-medium.en.bin, and optional macOS swift) and give me exact one-line Homebrew/official install commands for anything missing (ask before running any installer that needs permissions).
+
+4. TELL ME IN PLAIN WORDS:
+   - Where `blissprint-reel` is installed and which agents can now use it automatically.
+   - 3 example prompts I can use right away (including passing my talking-head video, real screenshot/logo assets, optional music track, and my social handle).
+
+Rules: Keep everything free and local. Never upload private footage or publish anything automatically.

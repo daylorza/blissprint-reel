@@ -1,0 +1,502 @@
+:root {
+  --paper: #F5F5F5;
+  --grid: rgba(15, 23, 42, 0.055);
+  --accent: #0D99FF;
+  --accent-dark: #0077D6;
+  --accent-soft: #E8F4FF;
+  --ink: #0D0E12;
+  --muted: #525866;
+  --card: #FFFFFF;
+  --dark: #111318;
+  --dark-bar: #1B1E26;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Space, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* Technical blueprint grid + subtle compass arcs */
+.blueprint-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.compass-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+/* Persistent Top Banner */
+#top-banner {
+  position: absolute;
+  top: 72px;
+  left: 60px;
+  right: 60px;
+  text-align: center;
+  z-index: 20;
+}
+
+#top-banner .headline {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+#top-banner .pill-inline {
+  display: inline-block;
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 4px 20px 7px;
+  border-radius: 14px;
+  margin-top: 6px;
+  box-shadow: 0 10px 26px rgba(13, 153, 255, 0.25);
+}
+
+/* Figma selection box with 4 square corner handles */
+.figma-box {
+  position: relative;
+  border: 3.5px solid var(--accent);
+  box-shadow: 0 24px 60px rgba(13, 14, 18, 0.12);
+}
+
+.figma-box .h {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #FFFFFF;
+  border: 3.5px solid var(--accent);
+  z-index: 5;
+}
+.figma-box .h.tl { top: -10px; left: -10px; }
+.figma-box .h.tr { top: -10px; right: -10px; }
+.figma-box .h.bl { bottom: -10px; left: -10px; }
+.figma-box .h.br { bottom: -10px; right: -10px; }
+
+.figma-tag {
+  position: absolute;
+  top: -38px;
+  left: -3px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 600 22px/1 Jet, monospace;
+  padding: 7px 14px;
+  border-radius: 6px 6px 0 0;
+  letter-spacing: 0.02em;
+}
+
+/* Presenter PIP layer (default: rotoscoped cutout popping above blue box) */
+#pip-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+#panel {
+  position: absolute;
+  left: 110px;
+  top: 1365px;
+  width: 860px;
+  height: 558px;
+  background: linear-gradient(180deg, #E2E3E5 0%, #D2D4D7 100%);
+  border: 3.5px solid var(--accent);
+  box-shadow: 0 18px 46px rgba(13, 14, 18, 0.12);
+}
+
+#panel .h {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #FFFFFF;
+  border: 3.5px solid var(--accent);
+}
+#panel .h.tl { top: -10px; left: -10px; }
+#panel .h.tr { top: -10px; right: -10px; }
+#panel .h.bl { bottom: 6px; left: -10px; }
+#panel .h.br { bottom: 6px; right: -10px; }
+
+#person {
+  position: absolute;
+  left: 140px;
+  top: 760px;
+  width: 800px;
+  height: 1422px;
+  object-fit: cover;
+  clip-path: inset(0 0 262px 0);
+}
+
+/* Cross-platform raw-camera PIP fallback (add class="raw-pip" on #pip-layer) */
+#pip-layer.raw-pip #panel {
+  top: 1120px;
+  height: 760px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+#pip-layer.raw-pip #panel .h { display: none; }
+#pip-layer.raw-pip #person {
+  left: 113px;
+  top: 1123px;
+  width: 854px;
+  height: 754px;
+  border-radius: 28px;
+  clip-path: none;
+  object-position: center 35%;
+}
+
+/* Scene containers */
+.scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 10;
+}
+
+.split-card {
+  position: absolute;
+  left: 82px;
+  top: 268px;
+  width: 916px;
+  height: 590px;
+  background: var(--card);
+  border-radius: 22px;
+}
+
+.center-card {
+  position: absolute;
+  left: 64px;
+  top: 310px;
+  width: 952px;
+  height: 820px;
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(13, 14, 18, 0.14);
+}
+
+/* macOS window titlebar */
+.mac-bar {
+  height: 54px;
+  background: #F3F4F6;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 10px;
+  border-radius: 20px 20px 0 0;
+}
+.mac-bar.dark {
+  background: var(--dark-bar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dot { width: 15px; height: 15px; border-radius: 50%; }
+.dot.r { background: #FF5F56; }
+.dot.y { background: #FFBD2E; }
+.dot.g { background: #27C93F; }
+
+.mac-title {
+  margin-left: 14px;
+  font: 500 23px/1 Jet, monospace;
+  color: #6B7280;
+}
+.mac-bar.dark .mac-title { color: #9CA3AF; }
+
+/* Archetype 1: Hero Product Card */
+.s1-card { overflow: visible; background: #FFFFFF; }
+.s1-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, #F6FAFF 0%, #FFFFFF 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+}
+.s1-inner img { width: 100%; height: 100%; object-fit: cover; }
+.s1-badge {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #FFFFFF;
+  font: 700 32px/1 Space, sans-serif;
+  padding: 15px 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 14px 36px rgba(13, 14, 18, 0.28);
+  white-space: nowrap;
+}
+.s1-badge .num { color: #4BB6FF; font-family: Jet, monospace; }
+
+.cursor {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  z-index: 30;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+/* Archetype 2: Spotlight Proof Card */
+.s2-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 54px);
+  overflow: hidden;
+  background: #14171F;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+/* Match exact native aspect ratio of proof screenshot to prevent corner clipping */
+.s2-zoom {
+  position: relative;
+  width: 952px;
+  height: 595px;
+  margin-top: 24px;
+  transform-origin: 84% 16%;
+}
+.s2-zoom img { width: 952px; height: 595px; display: block; }
+.s2-dim {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 20% 13% at 80% 16%, rgba(10, 12, 18, 0) 0%, rgba(10, 12, 18, 0.10) 45%, rgba(10, 12, 18, 0.82) 100%);
+  opacity: 0;
+}
+.s2-focus-ring {
+  position: absolute;
+  left: 75%;
+  top: 13%;
+  width: 10%;
+  height: 6%;
+  border: 2.5px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(13, 153, 255, 0.95);
+  opacity: 0;
+}
+.s2-callout {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  z-index: 8;
+}
+.metric-pill {
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 700 42px/1 Space, sans-serif;
+  padding: 20px 34px;
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(13, 153, 255, 0.38);
+  white-space: nowrap;
+}
+.metric-sub {
+  background: rgba(17, 19, 24, 0.92);
+  color: #FFFFFF;
+  font: 600 28px/1 Jet, monospace;
+  padding: 22px 28px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+
+/* Archetype 3: Dark Prompt / Terminal Window */
+.s5-card { background: var(--dark); overflow: visible; }
+.s5-body {
+  padding: 36px 40px;
+  height: calc(100% - 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: Jet, monospace;
+  color: #F3F4F6;
+}
+.prompt-eyebrow {
+  font: 600 23px/1 Jet, monospace;
+  color: #4BB6FF;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.prompt-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2.5px solid var(--accent);
+  border-radius: 16px;
+  padding: 28px 30px;
+  font: 600 35px/1.38 Space, sans-serif;
+  color: #FFFFFF;
+  min-height: 220px;
+}
+.prompt-caret {
+  display: inline-block;
+  width: 14px;
+  height: 36px;
+  background: var(--accent);
+  vertical-align: -5px;
+  margin-left: 6px;
+}
+.chip-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.filter-chip {
+  background: rgba(13, 153, 255, 0.16);
+  border: 2px solid var(--accent);
+  color: #7CC8FF;
+  font: 600 25px/1 Jet, monospace;
+  padding: 13px 22px;
+  border-radius: 12px;
+}
+
+/* Archetype 4: Advantages Checklist */
+.adv-list {
+  height: calc(100% - 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 34px;
+}
+.adv-item {
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-left: 6px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.adv-check {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 700 26px/40px Space, sans-serif;
+  text-align: center;
+  flex-shrink: 0;
+}
+.adv-txt { font: 700 32px/1.18 Space, sans-serif; color: var(--ink); text-align: left; }
+
+/* Full-Frame Live Action Close */
+#fullcam-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  visibility: hidden;
+  opacity: 0;
+  background: #000000;
+}
+#fullcam { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+.fullcam-scrim {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 680px;
+  background: linear-gradient(180deg, rgba(10,12,18,0) 0%, rgba(10,12,18,0.68) 100%);
+  pointer-events: none;
+}
+
+/* Universal 4.0s End Card (TikTok / X / Threads / Reels) */
+#endcard-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  visibility: hidden;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.endcard-box {
+  position: relative;
+  width: 860px;
+  padding: 86px 64px 80px;
+  background: #FFFFFF;
+  border-radius: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+}
+.endcard-title {
+  font: 700 84px/1.06 Space, sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.endcard-handle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 700 54px/1 Jet, monospace;
+  padding: 22px 48px;
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(13, 153, 255, 0.34);
+  letter-spacing: -0.01em;
+}
+.endcard-thanks { font: 500 36px/1.2 Space, sans-serif; color: var(--muted); margin-top: 6px; }
+
+/* Kinetic Captions (3 Phone-Safe Slots) */
+#words { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+.cap-line {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  text-align: center;
+  font: 700 68px/1.18 Space, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  visibility: hidden;
+}
+.cap-line.slot-mid { top: 904px; }
+.cap-line.slot-below { top: 1210px; font-size: 74px; }
+.cap-line.slot-full { top: 1500px; font-size: 64px; color: #FFFFFF; }
+.cap-line.slot-full .cap-bg {
+  display: inline-block;
+  background: rgba(13, 14, 18, 0.80);
+  padding: 14px 28px;
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+}
+.cap-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 4px 20px 8px;
+  border-radius: 14px;
+  margin: 0 2px;
+  box-shadow: 0 8px 22px rgba(13, 153, 255, 0.28);
+}
