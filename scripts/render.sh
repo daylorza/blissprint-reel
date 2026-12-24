@@ -24,10 +24,11 @@ if [[ -z ${HF:-} ]]; then
 fi
 [[ -n ${HF:-} ]] || { echo "HyperFrames not found. Set HF or install via npx hyperframes." >&2; exit 2; }
 
+export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=8192"
 (set -C; : > render.log)
 {
   "$HF" --version &&
   "$HF" lint &&
-  "$HF" render --fps 30 --quality high --workers 3 --strict --no-best-effort --format mp4 -o "$file"
+  "$HF" render --fps 30 --quality high --workers 2 --strict --no-best-effort --format mp4 -o "$file"
 } 2>&1 | tee -a render.log
 test -s "$file"
