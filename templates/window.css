@@ -1,15 +1,109 @@
+/* BLISSPRINT_TOKENS_START */
 :root {
   --paper: #F5F5F5;
   --grid: rgba(15, 23, 42, 0.055);
-  --accent: #0D99FF;
-  --accent-dark: #0077D6;
-  --accent-soft: #E8F4FF;
+  --compass-primary: #94A3B8;
+  --compass-secondary: #CBD5E1;
+  --compass-axis: #E2E8F0;
   --ink: #0D0E12;
   --muted: #525866;
   --card: #FFFFFF;
+  --card-border: rgba(15, 23, 42, 0.08);
+  --card-subtle: #F8FAFC;
+  --card-subtle-border: #E2E8F0;
   --dark: #111318;
   --dark-bar: #1B1E26;
+  --mac-bar-bg: #F3F4F6;
+  --mac-bar-border: #E5E7EB;
+  --mac-title: #6B7280;
+  --handle-bg: #FFFFFF;
+  --pip-bg-top: #E2E3E5;
+  --pip-bg-bottom: #D2D4D7;
+  --shadow-color: rgba(13, 14, 18, 0.12);
+  --shadow-strong: rgba(13, 14, 18, 0.24);
+  --scrim-bg: rgba(13, 14, 18, 0.80);
+  --badge-bg: #0D0E12;
+  --badge-text: #FFFFFF;
+  --pill-surface-text: #0079D1;
+  --accent: #0D99FF;
+  --accent-rgb: 13, 153, 255;
+  --accent-dark: #0079D1;
+  --accent-soft: #E4F4FF;
+  --accent-bright: #5EBDFF;
+  --accent-glow: rgba(13, 153, 255, 0.34);
+  --accent-on: #FFFFFF;
 }
+
+[data-theme="light"] {
+  --paper: #F5F5F5;
+  --grid: rgba(15, 23, 42, 0.055);
+  --compass-primary: #94A3B8;
+  --compass-secondary: #CBD5E1;
+  --compass-axis: #E2E8F0;
+  --ink: #0D0E12;
+  --muted: #525866;
+  --card: #FFFFFF;
+  --card-border: rgba(15, 23, 42, 0.08);
+  --card-subtle: #F8FAFC;
+  --card-subtle-border: #E2E8F0;
+  --dark: #111318;
+  --dark-bar: #1B1E26;
+  --mac-bar-bg: #F3F4F6;
+  --mac-bar-border: #E5E7EB;
+  --mac-title: #6B7280;
+  --handle-bg: #FFFFFF;
+  --pip-bg-top: #E2E3E5;
+  --pip-bg-bottom: #D2D4D7;
+  --shadow-color: rgba(13, 14, 18, 0.12);
+  --shadow-strong: rgba(13, 14, 18, 0.24);
+  --scrim-bg: rgba(13, 14, 18, 0.80);
+  --badge-bg: #0D0E12;
+  --badge-text: #FFFFFF;
+  --pill-surface-text: #0079D1;
+  --accent: #0D99FF;
+  --accent-rgb: 13, 153, 255;
+  --accent-dark: #0079D1;
+  --accent-soft: #E4F4FF;
+  --accent-bright: #5EBDFF;
+  --accent-glow: rgba(13, 153, 255, 0.34);
+  --accent-on: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --paper: #0C1017;
+  --grid: rgba(148, 163, 184, 0.075);
+  --compass-primary: rgba(148, 163, 184, 0.38);
+  --compass-secondary: rgba(148, 163, 184, 0.22);
+  --compass-axis: rgba(148, 163, 184, 0.16);
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --card: #151A23;
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-subtle: #1B2230;
+  --card-subtle-border: rgba(255, 255, 255, 0.10);
+  --dark: #0B0E14;
+  --dark-bar: #161B26;
+  --mac-bar-bg: #1A202C;
+  --mac-bar-border: rgba(255, 255, 255, 0.08);
+  --mac-title: #94A3B8;
+  --handle-bg: #0C1017;
+  --pip-bg-top: #1D2330;
+  --pip-bg-bottom: #141923;
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  --shadow-strong: rgba(0, 0, 0, 0.65);
+  --scrim-bg: rgba(8, 11, 17, 0.88);
+  --badge-bg: #0B0E14;
+  --badge-text: #F8FAFC;
+  --pill-surface-text: #5EBDFF;
+  --accent: #0D99FF;
+  --accent-rgb: 13, 153, 255;
+  --accent-dark: #0079D1;
+  --accent-soft: #14314B;
+  --accent-bright: #5EBDFF;
+  --accent-glow: rgba(13, 153, 255, 0.44);
+  --accent-on: #FFFFFF;
+}
+/* BLISSPRINT_TOKENS_END */
 
 * { box-sizing: border-box; }
 
@@ -26,6 +120,7 @@ main {
   height: 1920px;
   overflow: hidden;
   background: var(--paper);
+  color: var(--ink);
 }
 
 /* Technical blueprint grid + subtle compass arcs */
@@ -45,8 +140,12 @@ main {
   width: 1080px;
   height: 1920px;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.48;
 }
+[data-theme="dark"] .compass-svg { opacity: 0.56; }
+.compass-ring-1 { stroke: var(--compass-primary); }
+.compass-ring-2 { stroke: var(--compass-secondary); }
+.compass-axis { stroke: var(--compass-axis); }
 
 /* Persistent Top Banner */
 #top-banner {
@@ -69,25 +168,25 @@ main {
 #top-banner .pill-inline {
   display: inline-block;
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   padding: 4px 20px 7px;
   border-radius: 14px;
   margin-top: 6px;
-  box-shadow: 0 10px 26px rgba(13, 153, 255, 0.25);
+  box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.28);
 }
 
 /* Figma selection box with 4 square corner handles */
 .figma-box {
   position: relative;
   border: 3.5px solid var(--accent);
-  box-shadow: 0 24px 60px rgba(13, 14, 18, 0.12);
+  box-shadow: 0 24px 60px var(--shadow-color);
 }
 
 .figma-box .h {
   position: absolute;
   width: 18px;
   height: 18px;
-  background: #FFFFFF;
+  background: var(--handle-bg);
   border: 3.5px solid var(--accent);
   z-index: 5;
 }
@@ -101,14 +200,15 @@ main {
   top: -38px;
   left: -3px;
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   font: 600 22px/1 Jet, monospace;
   padding: 7px 14px;
   border-radius: 6px 6px 0 0;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-/* Presenter PIP layer (default: rotoscoped cutout popping above blue box) */
+/* Presenter PIP layer (default: rotoscoped cutout popping above accent box) */
 #pip-layer {
   position: absolute;
   inset: 0;
@@ -122,16 +222,16 @@ main {
   top: 1365px;
   width: 860px;
   height: 558px;
-  background: linear-gradient(180deg, #E2E3E5 0%, #D2D4D7 100%);
+  background: linear-gradient(180deg, var(--pip-bg-top) 0%, var(--pip-bg-bottom) 100%);
   border: 3.5px solid var(--accent);
-  box-shadow: 0 18px 46px rgba(13, 14, 18, 0.12);
+  box-shadow: 0 18px 46px var(--shadow-color);
 }
 
 #panel .h {
   position: absolute;
   width: 18px;
   height: 18px;
-  background: #FFFFFF;
+  background: var(--handle-bg);
   border: 3.5px solid var(--accent);
 }
 #panel .h.tl { top: -10px; left: -10px; }
@@ -193,28 +293,50 @@ main {
   width: 952px;
   height: 820px;
   background: var(--card);
+  border: 1px solid var(--card-border);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 28px 72px rgba(13, 14, 18, 0.14);
+  box-shadow: 0 28px 72px var(--shadow-color);
+}
+.center-card.figma-box {
+  border: 3.5px solid var(--accent);
+  overflow: visible;
+}
+
+/* Faceless mode: taller centered cards (~952x972px), captions in .slot-below, zero PIP void */
+main.mode-faceless #pip-layer { display: none; }
+main.mode-faceless .split-card,
+main.mode-faceless .center-card {
+  left: 64px;
+  top: 276px;
+  width: 952px;
+  height: 972px;
+  border-radius: 24px;
+}
+main.mode-faceless .cap-line.slot-mid,
+main.mode-faceless .cap-line.slot-below {
+  top: 1326px;
+  font-size: 74px;
 }
 
 /* macOS window titlebar */
 .mac-bar {
   height: 54px;
-  background: #F3F4F6;
-  border-bottom: 1px solid #E5E7EB;
+  background: var(--mac-bar-bg);
+  border-bottom: 1px solid var(--mac-bar-border);
   display: flex;
   align-items: center;
   padding: 0 22px;
   gap: 10px;
   border-radius: 20px 20px 0 0;
+  flex-shrink: 0;
 }
 .mac-bar.dark {
   background: var(--dark-bar);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.dot { width: 15px; height: 15px; border-radius: 50%; }
+.dot { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; }
 .dot.r { background: #FF5F56; }
 .dot.y { background: #FFBD2E; }
 .dot.g { background: #27C93F; }
@@ -222,62 +344,96 @@ main {
 .mac-title {
   margin-left: 14px;
   font: 500 23px/1 Jet, monospace;
-  color: #6B7280;
+  color: var(--mac-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .mac-bar.dark .mac-title { color: #9CA3AF; }
 
-/* Archetype 1: Hero Product Card */
-.s1-card { overflow: visible; background: #FFFFFF; }
+/* ==========================================================================
+   Archetype 1: #s1 Hero Product Card
+   ========================================================================== */
+.s1-card { overflow: visible; background: var(--card); }
 .s1-inner {
   width: 100%;
   height: 100%;
   border-radius: 19px;
   overflow: hidden;
   position: relative;
-  background: linear-gradient(180deg, #F6FAFF 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.09) 0%, var(--card) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+  padding: 36px;
 }
-.s1-inner img { width: 100%; height: 100%; object-fit: cover; }
+.s1-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s1-title {
+  font: 700 66px/1.08 Space, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-align: center;
+  z-index: 2;
+}
+.s1-sub {
+  font: 500 30px/1.3 Space, sans-serif;
+  color: var(--muted);
+  text-align: center;
+  max-width: 760px;
+  z-index: 2;
+}
 .s1-badge {
   position: absolute;
   bottom: 26px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--ink);
-  color: #FFFFFF;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
   font: 700 32px/1 Space, sans-serif;
   padding: 15px 30px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   gap: 14px;
-  box-shadow: 0 14px 36px rgba(13, 14, 18, 0.28);
+  box-shadow: 0 14px 36px var(--shadow-strong);
   white-space: nowrap;
+  z-index: 4;
 }
-.s1-badge .num { color: #4BB6FF; font-family: Jet, monospace; }
+.s1-badge .num { color: var(--accent-bright); font-family: Jet, monospace; }
 
 .cursor {
   position: absolute;
   width: 44px;
   height: 44px;
   z-index: 30;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
 }
 
-/* Archetype 2: Spotlight Proof Card */
+/* ==========================================================================
+   Archetype 2: #s2 Spotlight Proof Card
+   ========================================================================== */
 .s2-wrap {
   position: relative;
   width: 100%;
   height: calc(100% - 54px);
   overflow: hidden;
-  background: #14171F;
+  background: #0F131B;
   display: flex;
   align-items: flex-start;
   justify-content: center;
+}
+main.mode-faceless .s2-wrap {
+  align-items: center;
+  padding-bottom: 110px;
 }
 /* Match exact native aspect ratio of proof screenshot to prevent corner clipping */
 .s2-zoom {
@@ -286,13 +442,20 @@ main {
   height: 595px;
   margin-top: 24px;
   transform-origin: 84% 16%;
+  flex-shrink: 0;
 }
-.s2-zoom img { width: 952px; height: 595px; display: block; }
+main.mode-faceless .s2-zoom { margin-top: 0; }
+.s2-zoom img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 .s2-dim {
   position: absolute;
   inset: -40px;
   background: radial-gradient(ellipse 20% 13% at 80% 16%, rgba(10, 12, 18, 0) 0%, rgba(10, 12, 18, 0.10) 45%, rgba(10, 12, 18, 0.82) 100%);
   opacity: 0;
+  pointer-events: none;
 }
 .s2-focus-ring {
   position: absolute;
@@ -302,8 +465,9 @@ main {
   height: 6%;
   border: 2.5px solid var(--accent);
   border-radius: 6px;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(13, 153, 255, 0.95);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(var(--accent-rgb), 0.92);
   opacity: 0;
+  pointer-events: none;
 }
 .s2-callout {
   position: absolute;
@@ -317,16 +481,16 @@ main {
 }
 .metric-pill {
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   font: 700 42px/1 Space, sans-serif;
   padding: 20px 34px;
   border-radius: 18px;
-  box-shadow: 0 18px 44px rgba(13, 153, 255, 0.38);
+  box-shadow: 0 18px 44px var(--accent-glow);
   white-space: nowrap;
 }
 .metric-sub {
-  background: rgba(17, 19, 24, 0.92);
-  color: #FFFFFF;
+  background: rgba(15, 19, 27, 0.92);
+  color: #F8FAFC;
   font: 600 28px/1 Jet, monospace;
   padding: 22px 28px;
   border-radius: 18px;
@@ -334,7 +498,241 @@ main {
   white-space: nowrap;
 }
 
-/* Archetype 3: Dark Prompt / Terminal Window */
+/* ==========================================================================
+   Archetype 3: #s3 Workspace / Context Card + Live Status Pill
+   ========================================================================== */
+.s3-card { overflow: visible; background: var(--card); }
+.s3-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+}
+.s3-media {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.07) 0%, var(--card-subtle) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  overflow: hidden;
+}
+.s3-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s3-title {
+  font: 700 50px/1.12 Space, sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-align: center;
+  z-index: 2;
+}
+.s3-meta {
+  font: 500 28px/1.3 Space, sans-serif;
+  color: var(--muted);
+  text-align: center;
+  z-index: 2;
+}
+.s3-status {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font: 600 24px/1 Jet, monospace;
+  box-shadow: 0 10px 28px var(--shadow-strong);
+  white-space: nowrap;
+}
+.status-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25), 0 0 14px rgba(34, 197, 94, 0.8);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Archetype 4: #s4 Native Connector Diagram (Tool -- CONNECTOR -- Target + Toggle)
+   ========================================================================== */
+.s4-card {
+  display: flex;
+  flex-direction: column;
+}
+.s4-diagram {
+  flex: 1;
+  width: 100%;
+  padding: 52px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.05) 0%, var(--card) 100%);
+  border-radius: 21px;
+}
+.s4-eyebrow {
+  font: 600 24px/1 Jet, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pill-surface-text);
+  background: var(--accent-soft);
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.25);
+}
+.s4-nodes {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.conn-node {
+  width: 286px;
+  padding: 36px 24px;
+  background: var(--card-subtle);
+  border: 2.5px solid var(--card-subtle-border);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  box-shadow: 0 12px 32px var(--shadow-color);
+  flex-shrink: 0;
+}
+.conn-node.active {
+  border-color: var(--accent);
+  box-shadow: 0 14px 36px rgba(var(--accent-rgb), 0.20);
+}
+.conn-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background: var(--accent-soft);
+  border: 2px solid rgba(var(--accent-rgb), 0.28);
+  color: var(--pill-surface-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 44px/1 Space, sans-serif;
+  overflow: hidden;
+}
+.conn-icon img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+.conn-name {
+  font: 700 34px/1.12 Space, sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.conn-role {
+  font: 500 22px/1.2 Jet, monospace;
+  color: var(--muted);
+}
+.conn-bridge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 180px;
+}
+.conn-line {
+  width: 100%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--accent) 0 12px,
+    transparent 12px 22px
+  );
+  border-radius: 4px;
+}
+.conn-pill {
+  position: relative;
+  margin-top: -24px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font: 700 21px/1 Jet, monospace;
+  letter-spacing: 0.06em;
+  padding: 13px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px var(--accent-glow);
+  white-space: nowrap;
+}
+.s4-toggle-row {
+  width: 100%;
+  background: var(--card-subtle);
+  border: 2px solid var(--card-subtle-border);
+  border-radius: 18px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.s4-toggle-label {
+  font: 700 30px/1.2 Space, sans-serif;
+  color: var(--ink);
+}
+.s4-toggle-sub {
+  font: 500 22px/1.2 Jet, monospace;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.toggle-track {
+  width: 92px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.25);
+  border: 2.5px solid var(--accent);
+  position: relative;
+  flex-shrink: 0;
+}
+.toggle-track.on {
+  background: var(--accent);
+  box-shadow: 0 8px 22px var(--accent-glow);
+}
+.toggle-knob {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+}
+.toggle-track.on .toggle-knob {
+  left: 43px;
+}
+
+/* ==========================================================================
+   Archetype 5: #s5 Dark Prompt / Terminal Window
+   ========================================================================== */
 .s5-card { background: var(--dark); overflow: visible; }
 .s5-body {
   padding: 36px 40px;
@@ -347,7 +745,7 @@ main {
 }
 .prompt-eyebrow {
   font: 600 23px/1 Jet, monospace;
-  color: #4BB6FF;
+  color: var(--accent-bright);
   letter-spacing: 0.06em;
   display: flex;
   align-items: center;
@@ -362,6 +760,11 @@ main {
   color: #FFFFFF;
   min-height: 220px;
 }
+main.mode-faceless .prompt-box {
+  min-height: 440px;
+  font-size: 40px;
+  padding: 38px 40px;
+}
 .prompt-caret {
   display: inline-block;
   width: 14px;
@@ -372,15 +775,229 @@ main {
 }
 .chip-row { display: flex; gap: 16px; flex-wrap: wrap; }
 .filter-chip {
-  background: rgba(13, 153, 255, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   border: 2px solid var(--accent);
-  color: #7CC8FF;
+  color: var(--accent-bright);
   font: 600 25px/1 Jet, monospace;
   padding: 13px 22px;
   border-radius: 12px;
 }
 
-/* Archetype 4: Advantages Checklist */
+/* ==========================================================================
+   Archetype 6: #s6 Reaction / Mascot + Figma Speech Bubble
+   ========================================================================== */
+.s6-card {
+  display: flex;
+  flex-direction: column;
+}
+.s6-inner {
+  width: 100%;
+  height: 100%;
+  padding: 56px 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.07) 0%, var(--card) 100%);
+  border-radius: 21px;
+}
+.s6-bubble {
+  position: relative;
+  background: var(--accent);
+  color: var(--accent-on);
+  padding: 34px 44px;
+  border-radius: 26px;
+  font: 700 48px/1.18 Space, sans-serif;
+  letter-spacing: -0.025em;
+  text-align: center;
+  max-width: 820px;
+  box-shadow: 0 22px 52px var(--accent-glow);
+}
+.s6-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.s6-avatar {
+  width: 248px;
+  height: 248px;
+  border-radius: 36px;
+  background: var(--card-subtle);
+  border: 3.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font: 700 112px/1 Space, sans-serif;
+  color: var(--ink);
+  box-shadow: 0 20px 48px var(--shadow-color);
+}
+.s6-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s6-sub {
+  font: 600 28px/1.25 Jet, monospace;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Archetype 7: #s7 Metrics + Receipt Payoff (2 Stat Tiles + Receipt + Verify Bar)
+   ========================================================================== */
+.s7-card {
+  display: flex;
+  flex-direction: column;
+}
+.s7-body {
+  width: 100%;
+  height: 100%;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: var(--card);
+  border-radius: 21px;
+}
+.s7-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  flex-shrink: 0;
+}
+.stat-tile {
+  background: var(--card-subtle);
+  border: 2px solid var(--card-subtle-border);
+  border-radius: 20px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat-tile.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+  box-shadow: 0 16px 38px var(--accent-glow);
+}
+.stat-val {
+  font: 700 62px/1 Space, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.stat-tile.primary .stat-val { color: var(--accent-on); }
+.stat-lbl {
+  font: 600 24px/1.2 Jet, monospace;
+  color: var(--muted);
+}
+.stat-tile.primary .stat-lbl { color: rgba(255, 255, 255, 0.88); }
+
+.s7-receipt {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0F131B;
+  border: 2px solid var(--card-subtle-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s7-receipt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.s7-receipt-placeholder {
+  font: 600 28px/1.3 Jet, monospace;
+  color: #94A3B8;
+  text-align: center;
+  padding: 24px;
+}
+.s7-receipt-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(10, 12, 18, 0) 0%, rgba(10, 12, 18, 0.88) 100%);
+  pointer-events: none;
+}
+.s7-verify-bar {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(15, 19, 27, 0.92);
+  border: 1.5px solid rgba(var(--accent-rgb), 0.55);
+  color: #F8FAFC;
+  padding: 15px 22px;
+  border-radius: 14px;
+  font: 600 22px/1.15 Jet, monospace;
+  letter-spacing: 0.02em;
+}
+.s7-verify-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-on);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 18px/1 Space, sans-serif;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Archetype 8: #s8 Advantages Checklist (Optional Visual + 3-4 Checkmark Rows)
+   ========================================================================== */
+.s8-card { overflow: visible; background: var(--card); }
+.s8-layout {
+  height: calc(100% - 54px);
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  padding: 28px;
+}
+.s8-layout.no-bar { height: 100%; }
+.s8-visual {
+  width: 280px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.12) 0%, var(--card-subtle) 100%);
+  border: 2px solid var(--card-subtle-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s8-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s8-layout .adv-list {
+  flex: 1;
+  height: auto;
+  padding: 0;
+  gap: 18px;
+}
 .adv-list {
   height: calc(100% - 54px);
   display: flex;
@@ -389,12 +1006,13 @@ main {
   gap: 22px;
   padding: 34px;
 }
+.adv-list.no-bar { height: 100%; }
 .adv-item {
-  background: #F8FAFC;
-  border: 2px solid #E2E8F0;
+  background: var(--card-subtle);
+  border: 2px solid var(--card-subtle-border);
   border-left: 6px solid var(--accent);
   border-radius: 14px;
-  padding: 22px 26px;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -404,14 +1022,84 @@ main {
   height: 40px;
   border-radius: 12px;
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   font: 700 26px/40px Space, sans-serif;
   text-align: center;
   flex-shrink: 0;
 }
-.adv-txt { font: 700 32px/1.18 Space, sans-serif; color: var(--ink); text-align: left; }
+.adv-txt {
+  font: 700 31px/1.18 Space, sans-serif;
+  color: var(--ink);
+  text-align: left;
+}
+main.mode-faceless .adv-list { gap: 28px; padding: 44px; }
+main.mode-faceless .adv-item { padding: 28px 30px; }
+main.mode-faceless .adv-txt { font-size: 36px; }
 
-/* Full-Frame Live Action Close */
+/* ==========================================================================
+   Archetype 9: #s9 Screen-Recording / B-Roll Card
+   ========================================================================== */
+.s9-card {
+  overflow: visible;
+  background: var(--dark);
+}
+.s9-shell {
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--dark);
+}
+.s9-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #090C12;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s9-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #090C12;
+}
+.s9-video.fit-contain { object-fit: contain; }
+.s9-video.fit-cover { object-fit: cover; }
+.s9-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(11, 14, 20, 0.88);
+  color: #F8FAFC;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.65);
+  padding: 11px 20px;
+  border-radius: 999px;
+  font: 600 22px/1 Jet, monospace;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+.s9-badge .rec-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* ==========================================================================
+   Full-Frame Live Action Close (#fullcam-wrap)
+   ========================================================================== */
 #fullcam-wrap {
   position: absolute;
   inset: 0;
@@ -424,12 +1112,81 @@ main {
 .fullcam-scrim {
   position: absolute;
   left: 0; right: 0; bottom: 0; height: 680px;
-  background: linear-gradient(180deg, rgba(10,12,18,0) 0%, rgba(10,12,18,0.68) 100%);
+  background: linear-gradient(180deg, rgba(10, 12, 18, 0) 0%, rgba(10, 12, 18, 0.72) 100%);
   pointer-events: none;
 }
 
-/* Universal 4.0s End Card (TikTok / X / Threads / Reels) */
-#endcard-wrap {
+/* ==========================================================================
+   Bold Closing Takeaway Card (#takeaway-wrap)
+   ========================================================================== */
+#takeaway-wrap,
+.takeaway-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  visibility: hidden;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 64px 240px;
+}
+.takeaway-box {
+  position: relative;
+  width: 920px;
+  padding: 78px 64px 72px;
+  background: var(--card);
+  border-radius: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.takeaway-eyebrow {
+  font: 600 24px/1 Jet, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pill-surface-text);
+  background: var(--accent-soft);
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.28);
+}
+.takeaway-headline {
+  font: 700 68px/1.12 Space, sans-serif;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+.takeaway-headline .cap-pill {
+  padding: 4px 20px 8px;
+}
+.takeaway-sub {
+  font: 500 34px/1.35 Space, sans-serif;
+  color: var(--muted);
+  max-width: 760px;
+}
+.takeaway-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.takeaway-pill {
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 2px solid var(--accent);
+  color: var(--pill-surface-text);
+  font: 600 24px/1 Jet, monospace;
+  padding: 14px 22px;
+  border-radius: 14px;
+}
+
+/* ==========================================================================
+   Universal 4.0s End Card (#endcard-wrap)
+   ========================================================================== */
+#endcard-wrap,
+.endcard-wrap {
   position: absolute;
   inset: 0;
   z-index: 50;
@@ -443,7 +1200,7 @@ main {
   position: relative;
   width: 860px;
   padding: 86px 64px 80px;
-  background: #FFFFFF;
+  background: var(--card);
   border-radius: 28px;
   text-align: center;
   display: flex;
@@ -460,16 +1217,22 @@ main {
   display: inline-flex;
   align-items: center;
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   font: 700 54px/1 Jet, monospace;
   padding: 22px 48px;
   border-radius: 20px;
-  box-shadow: 0 18px 44px rgba(13, 153, 255, 0.34);
+  box-shadow: 0 18px 44px var(--accent-glow);
   letter-spacing: -0.01em;
 }
-.endcard-thanks { font: 500 36px/1.2 Space, sans-serif; color: var(--muted); margin-top: 6px; }
+.endcard-thanks {
+  font: 500 36px/1.2 Space, sans-serif;
+  color: var(--muted);
+  margin-top: 6px;
+}
 
-/* Kinetic Captions (3 Phone-Safe Slots) */
+/* ==========================================================================
+   Kinetic Captions (3 Phone-Safe Slots, Single-Word Accent Pill)
+   ========================================================================== */
 #words { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 .cap-line {
   position: absolute;
@@ -486,7 +1249,7 @@ main {
 .cap-line.slot-full { top: 1500px; font-size: 64px; color: #FFFFFF; }
 .cap-line.slot-full .cap-bg {
   display: inline-block;
-  background: rgba(13, 14, 18, 0.80);
+  background: var(--scrim-bg);
   padding: 14px 28px;
   border-radius: 20px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
@@ -494,9 +1257,9 @@ main {
 .cap-pill {
   display: inline-block;
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   padding: 4px 20px 8px;
   border-radius: 14px;
   margin: 0 2px;
-  box-shadow: 0 8px 22px rgba(13, 153, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.30);
 }

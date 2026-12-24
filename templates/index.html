@@ -12,15 +12,15 @@
 </style>
 </head>
 <body>
-<main data-composition-id="blissprint" data-start="0" data-duration="{{duration}}" data-fps="30" data-width="1080" data-height="1920">
+<main data-composition-id="blissprint" data-start="0" data-duration="{{duration}}" data-fps="30" data-width="1080" data-height="1920" data-theme="{{theme}}" class="{{mode_class}}" {{accent_style}}>
 
   <!-- Blueprint Grid & Compass Arcs -->
   <div class="blueprint-bg"></div>
   <svg class="compass-svg" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="540" cy="560" r="460" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 10"/>
-    <circle cx="540" cy="560" r="680" stroke="#CBD5E1" stroke-width="1.2"/>
-    <circle cx="540" cy="1480" r="420" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 8"/>
-    <line x1="540" y1="0" x2="540" y2="1920" stroke="#E2E8F0" stroke-width="1"/>
+    <circle class="compass-ring-1" cx="540" cy="560" r="460" stroke-width="1.5" stroke-dasharray="6 10"/>
+    <circle class="compass-ring-2" cx="540" cy="560" r="680" stroke-width="1.2"/>
+    <circle class="compass-ring-2" cx="540" cy="1480" r="420" stroke-width="1.2" stroke-dasharray="4 8"/>
+    <line class="compass-axis" x1="540" y1="0" x2="540" y2="1920" stroke-width="1"/>
   </svg>
 
   <!-- Persistent Top Banner (visible during Blueprint shots, hidden on full-frame & end card) -->
@@ -31,7 +31,7 @@
     </div>
   </header>
 
-  <!-- BEAT 1: Hero Product Card (Split Screen) -->
+  <!-- BEAT 1: Hero Product Card (Split Screen / Faceless Centered) -->
   <section id="s1" class="scene">
     <div class="split-card figma-box s1-card" id="s1-card">
       <div class="figma-tag">Tool Name</div>
@@ -39,7 +39,7 @@
       <span class="h bl"></span><span class="h br"></span>
       <div class="s1-inner">
         <!-- Replace with real product visual: <img src="product_hero.png" alt="Product"> -->
-        <div style="font:700 64px/1 Space,sans-serif;">Your Product</div>
+        <div class="s1-title">Your Product</div>
         <div class="s1-badge" id="s1-badge">
           <span>Result</span>
           <span class="num">Key Metric</span>
@@ -51,7 +51,7 @@
     </div>
   </section>
 
-  <!-- BEAT 2: Dark Prompt Window (Split Screen) -->
+  <!-- BEAT 2: Dark Prompt Window -->
   <section id="s5" class="scene">
     <div class="split-card figma-box s5-card" id="s5-card">
       <div class="figma-tag">Prompt</div>
@@ -73,6 +73,7 @@
     </div>
   </section>
 
+  <!-- BLISSPRINT_CAMERA_START -->
   <!-- Presenter PIP (add class="raw-pip" on #pip-layer if using opaque camera footage instead of alpha cutout) -->
   <div id="pip-layer" class="{{pip_class}}">
     <div id="panel">
@@ -87,6 +88,7 @@
     <video class="clip" id="fullcam" data-start="0" data-duration="{{duration}}" data-track-index="1" src="camera_cut_1080.mp4" muted playsinline></video>
     <div class="fullcam-scrim"></div>
   </div>
+  <!-- BLISSPRINT_CAMERA_END -->
 
   <!-- Universal 4.0-Second End Card (TikTok / X / Threads / Reels) -->
   <div id="endcard-wrap">
@@ -110,35 +112,41 @@
 <script>
 const FPS = 30;
 const F = (n) => n / FPS;
-const duration = Number(document.querySelector('main').dataset.duration);
+const mainEl = document.querySelector('main');
+const duration = Number(mainEl.dataset.duration);
 const totalFrames = Math.round(duration * FPS);
 const endCardStart = Math.max(0, totalFrames - 120); // 4.0s end card
+const hasPipLayer = Boolean(document.getElementById('pip-layer')) && !mainEl.classList.contains('mode-faceless');
 const tl = gsap.timeline({ paused: true });
 window.__timelines = { blissprint: tl };
 
 function showScene(id, startF, endF, hasPip) {
   tl.set(id, { visibility: 'visible', opacity: 1 }, F(startF));
-  tl.set('#pip-layer', { visibility: hasPip ? 'visible' : 'hidden', opacity: hasPip ? 1 : 0 }, F(startF));
+  if (hasPipLayer) {
+    tl.set('#pip-layer', { visibility: hasPip ? 'visible' : 'hidden', opacity: hasPip ? 1 : 0 }, F(startF));
+  }
   tl.set(id, { visibility: 'hidden', opacity: 0 }, F(endF));
 }
 
 // Replace beat frame numbers below to match voice_words.json
 showScene('#s1', 0, Math.min(150, endCardStart), true);
 tl.from('#s1-card', { y: 36, scale: 0.94, duration: 0.34, ease: 'back.out(1.25)' }, F(0))
-  .from('#panel', { y: 160, duration: 0.40, ease: 'power3.out' }, F(0))
   .from('#s1-cursor', { x: 140, y: 110, opacity: 0, duration: 0.50, ease: 'power3.out' }, F(4));
+if (hasPipLayer && document.getElementById('panel')) {
+  tl.from('#panel', { y: 160, duration: 0.40, ease: 'power3.out' }, F(0));
+}
 
 // Universal 4.0s End Card
-tl.set('#top-banner', { visibility: 'hidden', opacity: 0 }, F(endCardStart))
-  .set('#pip-layer', { visibility: 'hidden', opacity: 0 }, F(endCardStart))
-  .set('#fullcam-wrap', { visibility: 'hidden', opacity: 0 }, F(endCardStart))
-  .set('#endcard-wrap', { visibility: 'visible', opacity: 1 }, F(endCardStart))
+tl.set('#top-banner', { visibility: 'hidden', opacity: 0 }, F(endCardStart));
+if (hasPipLayer) tl.set('#pip-layer', { visibility: 'hidden', opacity: 0 }, F(endCardStart));
+if (document.getElementById('fullcam-wrap')) tl.set('#fullcam-wrap', { visibility: 'hidden', opacity: 0 }, F(endCardStart));
+tl.set('#endcard-wrap', { visibility: 'visible', opacity: 1 }, F(endCardStart))
   .from('#endcard-box', { y: 36, scale: 0.93, opacity: 0, duration: 0.36, ease: 'back.out(1.3)' }, F(endCardStart))
   .from('#ec-title', { y: 18, opacity: 0, duration: 0.28, ease: 'power2.out' }, F(endCardStart + 6))
   .from('#ec-handle', { scale: 0.85, opacity: 0, duration: 0.32, ease: 'back.out(1.5)' }, F(endCardStart + 14))
   .from('#ec-thanks', { y: 12, opacity: 0, duration: 0.28, ease: 'power2.out' }, F(endCardStart + 24));
 
-addCaptions(tl, document.getElementById('words'), duration);
+addCaptions(tl, document.getElementById('words'), duration, FPS);
 </script>
 </body>
 </html>

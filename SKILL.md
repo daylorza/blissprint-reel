@@ -1,88 +1,107 @@
 ---
 name: blissprint-reel
 description: >-
-  Create tight 20–30 second vertical (9:16) tech & AI explainer reels in the
-  Blissprint Blueprint style: light technical blueprint grid (#F5F5F5),
-  Figma-style accent blue (#0D99FF) selection boxes with corner handles,
-  rotoscoped presenter PIP (or clean raw-camera fallback), spotlight-zoom proof
-  cards, dark typing prompt windows, kinetic pill captions, warm non-hot vocal
-  mixing with sidechain-ducked background music, and a universal 4-second end
-  card for TikTok, X, Threads, and Reels. Use whenever the user asks to make,
-  edit, revise, or style a short-form blueprint explainer video with
-  blissprint-reel.
+  Create crisp vertical (9:16) tech & AI explainer reels in the Blissprint
+  Blueprint style: Light (#F5F5F5) or Full Dark (#0C1017) technical blueprint
+  grid, single-hex automatic brand accent re-theming, Figma selection boxes
+  with corner handles, rotoscoped presenter PIP / raw-camera box / faceless
+  voiceover mode, tight (20–30s) or deep (45–60s) pacing presets, spotlight-zoom
+  proof cards, muted 30fps B-roll screen recordings, declarative storyboard.json
+  authoring, kinetic pill captions, zero-asset procedural UI SFX, warm ducked
+  audio mixing, and a universal 4-second end card for TikTok, X, Threads, and
+  Reels. Use whenever the user asks to make, edit, revise, or style a vertical
+  blueprint explainer video with blissprint-reel.
 ---
 
 # Blissprint Reel (`blissprint-reel`)
 
-Fast, tight, evidence-first **20–30 second vertical (1080×1920, 30 fps)** explainer reels built locally with **HTML/CSS + GSAP + HyperFrames + FFmpeg + Whisper**. Works across any LLM or coding agent with zero paid APIs and zero cloud uploads.
+Evidence-first **vertical (1080×1920, 30 fps)** blueprint explainer reels built 100% locally with **HTML/CSS + GSAP + HyperFrames + FFmpeg + Whisper**. Zero paid APIs, zero external Python packages, zero cloud uploads.
 
 ## Core Principles
 
-1. **One tight story, 1.0x real voice:** Never speed up, pitch-shift, or synthesize the speaker's voice. Cut filler, false starts, doubled words, and dead pauses cleanly at measured quiet dips.
-2. **Real evidence only:** Use the speaker's real screenshots, logos, and product assets. Never fabricate UI results or present an illustrative diagram as a screen recording. Dim or crop private details (emails, keys, handles) when showing real screenshots.
-3. **Visual momentum every 2–3 seconds:** Alternate between split-screen (floating card top + kinetic captions middle + rotoscoped presenter PIP bottom) and full-canvas centered proof/feature cards, ending with a pattern-interrupt hard cut to full-frame presenter and a universal 4-second end card.
-4. **Warm, balanced audio (never hot):** Check stereo channels first (many wireless mics record voice on the left channel only). Keep vocals warm and smooth (`~-20 LUFS`, peaks `<= -3.5 dBTP`) with sidechain-ducked background music (`+10–12 dB` vocal lead under speech, swelling cleanly into the 4s end card).
-5. **Version every export, verify the actual MP4:** Never overwrite camera originals or prior renders. Inspect beat snapshots before rendering and verify the final MP4 with `scripts/verify.py`, Whisper re-transcription, sync check, and a visual contact sheet. Never publish or upload without explicit permission.
+1. **1.0x real voice only:** Never speed up, pitch-shift, or synthesize the speaker's voice. Cut dead pauses, fillers, and doubled words at measured 30 fps RMS dips. Visual-only speedup is allowed on muted B-roll screen recordings only.
+2. **Real evidence only:** Use real screenshots, screen recordings, logos, and verified numbers. Never fabricate UI results or disguise a diagram as a screen recording. Dim or crop private details.
+3. **Visual momentum every 2–4 seconds:** Alternate split-screen and full-canvas proof/diagram/B-roll beats, ending with a pattern-interrupt (`fullcam` for talking-head or `takeaway` for faceless) and a universal 4.0s end card.
+4. **Warm, non-hot audio:** Auto-center left-only wireless mics, keep vocals warm (`~-20 LUFS`, peaks `<= -3.0 dBTP`), duck background music (`+10–12 dB` vocal lead, swelling into the 4s end card), and place subtle procedural UI SFX only on major scene transitions.
+5. **Version every export, verify the actual MP4:** Never overwrite originals or prior versions. Lint before rendering, inspect snapshots, and pass `scripts/verify.py` before handoff. Never publish or upload without explicit permission.
 
-## Required Reading (In Order)
+## Quick Options
 
-Before editing or rendering, read these three reference files bundled with this skill:
-1. [Visual system](references/visual-system.md) — blueprint grid, `#0D99FF` palette, Figma handles, PIP geometry, caption safe zones, spotlight zoom math, universal end card.
-2. [Story beats](references/story-beats.md) — 20–30s tight pacing and the 10 reusable shot archetypes.
-3. [Audio & music mix](references/audio-mix.md) — wireless mic centering, RMS dip cutting, warm non-hot vocal chain, and sidechain-ducked music bed.
+| Lever | Values | Default |
+|---|---|---|
+| **Theme** (`--theme`) | `light` (`#F5F5F5`) \| `dark` (`#0C1017`) | `light` |
+| **Accent** (`--accent`) | Any single hex (auto-derives RGB, dark, soft, bright, glow, contrast ink) | `#0D99FF` |
+| **Mode** (`--mode`) | `cutout` (macOS Vision alpha) \| `raw-pip` (rounded box) \| `faceless` (voiceover-only) | inferred |
+| **Preset** (`--preset`) | `tight` (20–30s, cap 30s) \| `deep` (45–60s, cap 60s) | `tight` |
 
-Resolve all skill assets, templates, and scripts relative to this skill directory — never assume the working directory contains them. Check the user's workspace `AGENTS.md` / `GEMINI.md` / `CLAUDE.md` for project-specific defaults (such as their preferred handle, accent color, or default music track).
+## Required Reading
+
+Resolve all references and scripts relative to this skill directory (`<SKILL>`). Check workspace `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` for user defaults (handle, theme, accent, music).
+1. [Visual system](references/visual-system.md) — Light & Dark tokens, 1-hex derivation, `faceless` geometry, `prep_assets.py spotlight` math.
+2. [Story beats](references/story-beats.md) — `tight` (20–30s) & `deep` (45–60s) arcs, faceless beats, B-roll rules, all 11 shot components.
+3. [Audio & SFX mix](references/audio-mix.md) — `analyze_cuts.py`, `cut_and_audit.py --audio-only`, procedural SFX, `remux_audio.py`, delivery gates.
+4. [Storyboard schema](references/storyboard-schema.md) — Fast-track v1 `storyboard.json` spec & complete example.
+5. [Archetypes](references/archetypes.md) — Copy-paste HTML/CSS/GSAP snippets when editing `index.html` directly.
 
 ## End-to-End Workflow
 
-### Step 1: Check Tools & Inspect Source
-Run `bash <SKILL>/scripts/doctor.sh` once per machine. Probe the source video with `ffprobe` and check L/R audio channels (`astats`) to detect left-only wireless mic recordings. Transcribe the source voice track with local Whisper `medium.en` (`-ng` on Apple Silicon if GPU init fails).
-
-### Step 2: Build a Tight 1.0x Radio Cut (No Pauses, No Doubled Words)
-Select only the sharpest spoken beats (typically **18–25s spoken** + **4.0s end card** = **22–29s total**, strictly `<= 30s`).
-Measure 30fps frame-resolution RMS dips around every splice edge and remove internal dead pauses (`>= 200ms`) and doubled filler words without clipping consonants.
-Use `python3 <SKILL>/scripts/cut_and_audit.py` with a JSON cut spec (half-open 30fps `[start_frame, end_frame)` ranges) to generate:
-- `camera_cut_1080.mp4` (`-g 30 -keyint_min 30` keyframes, padded with 4s tail for end card)
-- `take_900x1600.mp4` (prepared clip for optional macOS Vision matte)
-- `voice_raw.wav` (centered 48 kHz stereo)
-- `cuts.tsv` and word-level Whisper audit (`voice_words.json`)
-
-Verify every splice in the Whisper audit before moving on.
-
-### Step 3: Mix Warm Vocals + Sidechain-Ducked Music
-Run `python3 <SKILL>/scripts/mix_audio.py`:
-- Keeps vocals warm and relaxed (`~-20 LUFS`, `-4 dBTP` headroom — taming close-mic 3.5–7 kHz sharpness without upward `loudnorm` squashing).
-- Ducks the optional background music track cleanly under speech (`+10–12 dB` vocal lead), lets it breathe in short dips, swells smoothly (`+12–14 dB`) into the 4.0s end card, and fades out over the final 1.1s.
-- Supports optional subtle UI clicks on major scene transitions only (never on every caption).
-
-### Step 4: Optional Rotoscoped Presenter Cutout (macOS)
-On macOS, generate the transparent 900×1600 ProRes 4444 presenter cutout with Apple Vision (`templates/matte.swift`) and visually inspect a multi-frame contact sheet over `#F5F5F5` (checking curls, glasses, hands, mic, and clothing):
-
+### Step 1: Check Tools & Analyze Source Audio
+Run `bash <SKILL>/scripts/doctor.sh` once per machine. Then run `analyze_cuts.py` to detect left-only wireless mics, measure 30 fps frame RMS dips, flag dead pauses / fillers / doubled words, and generate `cuts_draft.json`:
 ```bash
-swift "<SKILL>/templates/matte.swift" take_900x1600.mp4 | \
-  ffmpeg -y -v error -i take_900x1600.mp4 -f image2pipe -framerate 30 -c:v pgm -i - \
-  -filter_complex '[1:v]scale=900:1600,format=gray[m];[0:v][m]alphamerge,format=yuva444p10le[v]' \
-  -map '[v]' -an -c:v prores_ks -profile:v 4 -r 30 cutout.mov
+python3 <SKILL>/scripts/analyze_cuts.py --source raw.mp4 --out work/
 ```
 
-On Linux/Windows, or if the matte has defects, fall back cleanly to the raw camera footage inside the rounded `#0D99FF` bordered PIP box (`--raw-pip` mode in `scaffold.py`).
+### Step 2: Assemble 1.0x Radio Cut & Audit Every Splice Seam
+Trim `work/cuts_draft.json` into `work/cuts.json` (half-open 30 fps `[start_f, end_f)` on `< -40 dB` dips). Assemble and verify every splice seam before mixing:
+```bash
+# Talking-head (add --audio-only for faceless voiceover WAV/MP3/M4A):
+python3 <SKILL>/scripts/cut_and_audit.py --source raw.mp4 --cuts work/cuts.json --out work/ --preset tight --end-card-sec 4.0
+python3 <SKILL>/scripts/analyze_cuts.py --audit-joins work/cuts_resolved.json --assembled-wav work/voice_raw.wav --out work/
+```
+Inspect `work/joins_audit.json` and `work/voice_words.json` to confirm zero clipped or doubled words.
 
-### Step 5: Scaffold, Author Beats, Snapshot QA, Render
-1. Run `python3 <SKILL>/scripts/scaffold.py <out>/hf-<slug>-v01 --presenter cutout.mov --camera camera_cut_1080.mp4 --voice mix.wav --cuts cuts.tsv`.
-2. Replace placeholder media, copy, and frame cues in `index.html`, `window.css`, and `captions.js` using exact frame numbers from `voice_words.json`. Optimize large PNG screenshots to high-quality JPEG (`< 2 MB`) so HyperFrames inlines them cleanly.
-3. Run `hyperframes lint` and `hyperframes snapshot --at ... --no-end --describe false` across every beat. Visually inspect every tile for spotlight alignment, hairline clearance, caption legibility, and zero overlap. Fix issues before rendering.
-4. Warn the user that full renders typically take ~2–4 minutes, then run:
-   ```bash
-   bash "<SKILL>/scripts/render.sh" <out>/hf-<slug>-v01
-   ```
-   For audio-only revisions (`v02` → `v03`) when the picture is already approved, copy the project folder to a fresh version, update `mix.wav`, and remux losslessly (`-c:v copy -c:a aac -b:a 192k`) into `<slug>-v03.mp4`.
+### Step 3: Prep Visual Assets & Optional macOS Cutout Matte
+- **Optimize screenshots (`< 2 MB`):** `python3 <SKILL>/scripts/prep_assets.py image raw.png --out work/proof.jpg`
+- **Compute spotlight math:** `python3 <SKILL>/scripts/prep_assets.py spotlight work/proof.jpg --box x,y,w,h --unit px --scale 2.2`
+- **Normalize B-roll (muted 30fps CFR, optional visual speedup):** `python3 <SKILL>/scripts/prep_assets.py broll rec.mov --out work/broll.mp4 --speed 1.5 --fit contain`
+- **Optional macOS cutout + 4×3 QA sheet** (skip for `--mode raw-pip` or `--mode faceless`):
+  ```bash
+  bash <SKILL>/scripts/make_matte.sh work/take_900x1600.mp4 work/cutout.mov --theme light
+  ```
+  Inspect `work/matte_review.jpg` (hair, glasses, hands, mic); fall back to `--mode raw-pip` if defective.
+
+### Step 4: Mix Warm Vocals, Ducked Music & Procedural UI SFX
+Author `work/storyboard.json` first if using `--auto-sfx-from`, or supply `--sfx-json` (each cue takes `sound: click|pop|whoosh|chime` or custom `path`):
+```bash
+python3 <SKILL>/scripts/mix_audio.py --voice work/voice_raw.wav --total-frames <N> --out work/mix.wav \
+  [--music track.mp3 --music-start 0] [--auto-sfx-from work/storyboard.json]
+```
+
+### Step 5: Scaffold, Author Beats, Lint, Snapshot QA & Render
+- **Fast-Track (`storyboard.json`):**
+  ```bash
+  python3 <SKILL>/scripts/scaffold.py out/hf-<slug>-v01 --voice work/mix.wav \
+    [--camera work/camera_cut_1080.mp4 --presenter work/cutout.mov] \
+    --theme light --accent "#0D99FF" --mode cutout --preset tight --handle your_handle \
+    --storyboard work/storyboard.json
+  ```
+  If `storyboard.json` omits `captions`, generate them automatically from Whisper:
+  ```bash
+  python3 <SKILL>/scripts/gen_captions.py --words work/voice_words.json --storyboard work/storyboard.json --out out/hf-<slug>-v01/captions.js
+  ```
+- **Manual HTML/CSS Path:** Omit `--storyboard`, generate `captions.js` via `gen_captions.py`, and copy beats from [references/archetypes.md](references/archetypes.md).
+- **Pre-render QA (always run before rendering):**
+  1. `python3 <SKILL>/scripts/lint_project.py out/hf-<slug>-v01 --cuts-resolved work/cuts_resolved.json --preset tight`
+  2. Run `hyperframes lint` and `hyperframes snapshot --at ... --no-end --describe false` across every beat; inspect PNGs for overlap, contrast, and spotlight alignment.
+- **Render:** Use `bash <SKILL>/scripts/render.sh --fast-preview out/hf-<slug>-v01` for quick iteration, then warn the user (~2–4 min) and run `bash <SKILL>/scripts/render.sh out/hf-<slug>-v01`.
+- **Audio-only revisions (approved picture):** Never re-render; remux losslessly into a fresh version:
+  ```bash
+  python3 <SKILL>/scripts/remux_audio.py --prev-video out/<slug>-v01.mp4 --mix work/mix_v02.wav --out out/<slug>-v02.mp4 \
+    --prev-project out/hf-<slug>-v01 --new-project out/hf-<slug>-v02
+  ```
 
 ### Step 6: Delivery Gate (Always Verify the Final MP4)
-Run `python3 <SKILL>/scripts/verify.py <out>/<slug>-v01.mp4 --cap 30 --frames <N> --mix mix.wav` to verify:
-- Exact 1080×1920, 30 fps, H.264 + AAC, exact frame count, zero decode errors.
-- Balanced stereo loudness & true peak headroom (never hot).
-- `0.00 ms` audio sync offset across early, mid, and late windows.
-- Final AAC Whisper re-transcription matches intended lines with zero clipped words or removed lines left behind.
-- Visual contact sheet (`review.jpg`) + first/last frame + mouth-frame lip-sync check.
-
-If audio wasn't auditioned by ear in the agent's environment, state that clearly in the handoff and ask the user for a quick listen before publishing.
+```bash
+python3 <SKILL>/scripts/verify.py out/<slug>-v01.mp4 --preset tight --frames <N> --mix work/mix.wav --expected-words work/voice_words.json
+```
+Hard-fails on bad resolution/fps/cap/frames/decode, hot audio (`TP > -2.0 dBTP` or `LUFS > -15.5`), or sync drift (`> 17 ms`). Inspect the generated `<slug>-v01_verify/review.jpg`, `frame_first.png`, `frame_last.png`, and `verify_transcript.json`. If audio wasn't auditioned by ear, state that clearly and ask the user for a quick listen before publishing.

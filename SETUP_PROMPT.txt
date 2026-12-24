@@ -10,10 +10,15 @@ Install the "blissprint-reel" Agent Skill on my machine and verify all local dep
 
 3. CHECK DEPENDENCIES:
    Run `bash ~/.agents/skills/blissprint-reel/scripts/doctor.sh`.
-   Report which free local tools are ready (ffmpeg, ffprobe, python3, node, hyperframes, whisper-cli, ggml-medium.en.bin, and optional macOS swift) and give me exact one-line Homebrew/official install commands for anything missing (ask before running any installer that needs permissions).
+   Report which free local tools are ready (ffmpeg, ffprobe, python3 >= 3.9, node, hyperframes, whisper-cli, ggml-medium.en.bin, and optional macOS swift) and give me exact one-line Homebrew/official install commands for anything missing (ask before running any installer that needs permissions).
 
 4. TELL ME IN PLAIN WORDS:
    - Where `blissprint-reel` is installed and which agents can now use it automatically.
-   - 3 example prompts I can use right away (including passing my talking-head video, real screenshot/logo assets, optional music track, and my social handle).
+   - The key customization levers available out of the box: Light or Dark Blueprint themes, 1-hex accent rebranding, presenter modes (`cutout`, `raw-pip`, or `faceless` voiceover-only), pacing presets (`tight` 20-30s or `deep` 45-60s), real screen-recording B-roll cards, zero-asset procedural UI SFX, and declarative `storyboard.json` authoring.
+   - 4 example prompts I can use right away:
+     1) Tight 25s Light Blueprint talking-head reel with a real screenshot spotlight + music + handle
+     2) Dark Blueprint faceless voiceover reel with a real screen recording B-roll clip + custom brand hex color
+     3) Deep 50s technical walkthrough using `--preset deep` and procedural UI transition SFX
+     4) Cross-platform `--mode raw-pip` reel with a custom accent hex
 
 Rules: Keep everything free and local. Never upload private footage or publish anything automatically.

@@ -1,53 +1,94 @@
 # Blissprint Blueprint Visual System
 
-Fixed canvas: **1080×1920 (9:16), 30 fps**. Every visual element is code-drawn HTML/CSS + SVG over real user assets so text, timing, and accent color stay 100% deterministic.
+Fixed canvas: **1080×1920 (9:16), 30 fps**. Every visual element is deterministic HTML/CSS + SVG over real user assets so text, timing, theme, and brand color remain 100% reproducible.
 
-## Color Tokens (Customizable via CSS Variables)
+## Light Blueprint & Full Dark Blueprint Themes
 
-| Token | Default | Role |
-|---|---|---|
-| `--paper` | `#F5F5F5` | Technical blueprint ground |
-| `--grid` | `rgba(15, 23, 42, 0.055)` | Fine `36×36px` square grid lines |
-| `--accent` | `#0D99FF` | Figma/Blueprint accent blue (selection boxes, handles, pills, badges, toggle) |
-| `--accent-dark` | `#0077D6` | High-contrast label text on `--accent-soft` |
-| `--accent-soft` | `#E8F4FF` | Soft pill & icon container tint |
-| `--ink` | `#0D0E12` | Primary headlines, captions, high-contrast metric tiles |
-| `--muted` | `#525866` | Secondary labels & subtitles |
-| `--card` | `#FFFFFF` | Floating UI window surface |
-| `--dark` | `#111318` | Dark prompt/terminal window surface |
+Select a theme via `--theme light` (default) or `--theme dark` in `scaffold.py`, `"theme": "dark"` in `storyboard.json`, or `data-theme="dark"` on `<main>`.
 
-Any user can re-brand the entire reel by changing `--accent`, `--accent-dark`, and `--accent-soft` in `window.css`.
+| Token | Light Blueprint (`[data-theme="light"]`) | Full Dark Blueprint (`[data-theme="dark"]`) | Role |
+|---|---|---|---|
+| `--paper` | `#F5F5F5` | `#0C1017` | Technical blueprint canvas ground |
+| `--grid` | `rgba(15, 23, 42, 0.055)` | `rgba(148, 163, 184, 0.075)` | Fine `36×36px` square grid lines |
+| `--card` | `#FFFFFF` | `#151A23` | Elevated floating UI window surface |
+| `--card-border` | `rgba(15, 23, 42, 0.08)` | `rgba(255, 255, 255, 0.09)` | Subtle `1px` elevation hairline on dark cards |
+| `--card-subtle` | `#F8FAFC` | `#1B2230` | Nested tiles, checklist rows, connector nodes |
+| `--ink` | `#0D0E12` | `#F8FAFC` | Primary headlines, captions, metric numbers |
+| `--muted` | `#525866` | `#94A3B8` | Secondary subtitles & metadata labels |
+| `--mac-bar-bg` | `#F3F4F6` | `#1A202C` | Theme-aware macOS window titlebar |
+| `--handle-bg` | `#FFFFFF` | `#0C1017` | Figma corner handle interior fill |
+| `--pip-bg-top` / `--pip-bg-bottom` | `#E2E3E5` → `#D2D4D7` | `#1D2330` → `#141923` (`~#181D27`) | Presenter PIP studio backing gradient |
+| `--dark` / `--dark-bar` | `#111318` / `#1B1E26` | `#0B0E14` / `#161B26` | Dark prompt/terminal & B-roll shell |
+| `--scrim-bg` | `rgba(13, 14, 18, 0.80)` | `rgba(8, 11, 17, 0.88)` | Full-frame caption pill backing |
+
+## Single-Hex Automatic Accent Derivation (`color_tokens.py`)
+
+`templates/window.css` contains **zero** hardcoded blue RGBA or tint literals — every border, glow, pill, chip, handle, and spotlight ring reads CSS custom properties derived from **one** `--accent` hex (default `#0D99FF`).
+
+When you pass `--accent #7C3AED` to `scaffold.py` or set `"accent": "#7C3AED"` in `storyboard.json`, `scripts/color_tokens.py` automatically computes and injects both `[data-theme="light"]` and `[data-theme="dark"]` blocks into `window.css`:
+
+| Derived Token | Role |
+|---|---|
+| `--accent` | Normalized `#RRGGBB` primary accent (borders, pills, handles, badges, toggle) |
+| `--accent-rgb` | Comma-separated `R, G, B` channel triplet used in `rgba(var(--accent-rgb), ...)` glows/tints |
+| `--accent-dark` | Deepened HSL tone for high-contrast label text on light surfaces |
+| `--accent-soft` | Theme-aware blended surface tint (`11%` over `#FFFFFF` in light; `18%` over `#151A23` in dark) |
+| `--accent-bright` | Luminous high-contrast accent tone for dark prompt chips, badges, and dark-theme pills |
+| `--accent-glow` | `rgba(R, G, B, 0.34)` (light) or `rgba(R, G, B, 0.44)` (dark) drop-shadow glow |
+| `--accent-on` | Auto-computed foreground ink (`#FFFFFF` or `#0D0E12`) based on WCAG relative luminance |
+
+Preview derived tokens from the CLI anytime:
+```bash
+python3 <SKILL>/scripts/color_tokens.py --accent "#7C3AED" --theme dark --format css
+```
 
 ## Typography (Bundled Locally)
 
-- **Display / Captions:** `Space Grotesk` (`space-grotesk.woff2`), weights `500–700`, tight `-0.03em` tracking.
-- **Labels / Terminal / Metrics / Handle:** `JetBrains Mono` (`jetbrains-mono.woff2`), weights `500–700`.
-- Always load fonts via local `@font-face` so headless capture never stalls on network requests.
+- **Display / Captions:** `Space Grotesk` (`space-grotesk.woff2`), weights `400–700`, tight `-0.03em` tracking.
+- **Labels / Terminal / Metrics / Handle:** `JetBrains Mono` (`jetbrains-mono.woff2`), weights `400–700`.
+- Always load fonts via local `@font-face` so headless Chromium capture never stalls on external network requests.
 
-## Layout Zones (Phone-Safe Vertical Geometry)
+## Layout Zones & Presenter Modes (Phone-Safe Vertical Geometry)
 
-1. **Blueprint Ground + Compass Arcs:** `36px` square grid + low-opacity SVG dashed compass circles centered behind the card and PIP zones.
-2. **Persistent Top Banner (`y = 72..210px`):** Two-line hook promise visible across Shots #1–#8, with the second line wrapped in an `--accent` blue pill (`An AI assistant that` / `[cleans up Gmail]`). Hidden during full-frame speaker close and end card.
-3. **Split-Screen Top Card (`left: 82px, top: 268px, width: 916px, height: 590px`):** Floating card with `3.5px solid var(--accent)` Figma selection border, 4 square `18×18px` white corner handles (`.h.tl/.tr/.bl/.br`), and a small blue `.figma-tag` tab at top-left.
-4. **Centered Full-Canvas Card (`left: 64px, top: 310px, width: 952px, height: 820px`):** Used on proof/diagram/reaction/payoff shots when the presenter PIP hides.
-5. **Rotoscoped Presenter PIP (`#pip-layer`):**
-   - Backing frame `#panel`: `left: 110px, top: 1365px, width: 860px, height: 558px`, light neutral studio grey gradient (`#E2E3E5` → `#D2D4D7`), `3.5px solid var(--accent)` border + 4 square corner handles.
-   - Cutout video `#person`: positioned so the speaker's head/hair pops ~200–250px **above** the top blue border of `#panel`, leaving a clean gap beneath the middle captions. Adjust `top` and `clip-path` per shoot so hair never touches captions and chest/shoulders anchor cleanly to the bottom edge.
-   - **Raw-camera fallback (non-macOS or failed matte):** Place the raw camera video cleanly inside a rounded `border-radius: 28px` `#panel` with `overflow: hidden` and `object-fit: cover` (`--raw-pip` class). Never show a broken matte.
-6. **Three Safe-Zone Caption Slots:**
-   - `.slot-mid` (`top: 904px`, `68px` bold): Center gap between split-screen card (`y=858`) and presenter hair (`y≈1120`).
-   - `.slot-below` (`top: 1210px`, `74px` bold): Clean band below centered cards (`y=1130`), safely above bottom platform UI.
-   - `.slot-full` (`top: 1500px`, `64px` bold white on `rgba(13,14,18,0.80)` pill backing): Clear of mouth/mic AND above TikTok/Reels/Shorts bottom overlays.
-   - Highlight **1 meaningful word/phrase** per cue in `.cap-pill` (`background: var(--accent); color: #fff`), never every word.
+1. **Blueprint Ground + Compass Arcs:** `36×36px` grid + theme-aware SVG dashed compass circles (`.compass-ring-1`, `.compass-ring-2`, `.compass-axis`).
+2. **Persistent Top Banner (`#top-banner`, `top: 72px`):** Two-line hook promise visible during blueprint shots, with the second line wrapped in `.pill-inline` (`--accent` background, `--accent-on` text). Hidden during `#fullcam-wrap`, `#takeaway-wrap`, and `#endcard-wrap`.
+3. **Talking-Head Card Footprints (`cutout` & `raw-pip`):**
+   - **Split-Screen Top Card (`.split-card`):** `left: 82px, top: 268px, width: 916px, height: 590px` with `3.5px solid var(--accent)` Figma border, 4 square `18×18px` corner handles (`.h.tl/.tr/.bl/.br`), and top-left `.figma-tag`.
+   - **Centered Full-Canvas Card (`.center-card`):** `left: 64px, top: 310px, width: 952px, height: 820px` when the presenter PIP hides (proof, diagram, reaction, payoff, B-roll).
+4. **Presenter PIP Modes (`#pip-layer`):**
+   - **`cutout` (default on macOS):** `#panel` at `left: 110px, top: 1365px, width: 860px, height: 558px` with `3.5px solid var(--accent)` border + 4 corner handles. `#person` (`cutout.mov` ProRes 4444 alpha) pops ~200–250px **above** `#panel`'s top edge, leaving a clean gap below `.slot-mid` captions.
+   - **`raw-pip` (cross-platform fallback / `--mode raw-pip` / `--raw-pip`):** Adds `class="raw-pip"` on `#pip-layer`; expands `#panel` to `top: 1120px, height: 760px, border-radius: 32px` (hiding square handles) and clips raw `camera_cut_1080.mp4` cleanly inside (`border-radius: 28px`, `object-fit: cover`). Never render a broken matte.
+5. **Faceless / Voiceover Mode (`--mode faceless` → `main.mode-faceless`):**
+   - Hides `#pip-layer` and omits `#fullcam-wrap` (no camera footage required).
+   - Expands BOTH `.split-card` and `.center-card` to a tall centered footprint: **`left: 64px, top: 276px, width: 952px, height: 972px`** (`~952×980px`), eliminating any dead bottom PIP void.
+   - Routes both `.slot-mid` and `.slot-below` captions cleanly to **`top: 1326px` (`74px` bold)** safely beneath the card and above platform bottom chrome.
+   - Uses **`#takeaway-wrap`** (centered `920px` Figma-bordered bold closing takeaway card with eyebrow, highlighted headline, subtitle, and optional monospace pills) as the pattern-interrupt close right before the 4.0s end card.
+6. **Three Safe-Zone Caption Slots (`#words`):**
+   - `.slot-mid` (`top: 904px`, `68px` bold): Center band between split-screen card (`y=858`) and presenter hair (`y≈1120`).
+   - `.slot-below` (`top: 1210px`, `74px` bold; `top: 1326px` in faceless mode): Clean band beneath centered cards.
+   - `.slot-full` (`top: 1500px`, `64px` bold white inside `.cap-bg` `var(--scrim-bg)` pill): Clear of speaker's mouth/mic and above TikTok/Reels/Shorts bottom UI.
+   - Highlight **1 meaningful word/phrase** per cue in `.cap-pill` (`background: var(--accent); color: var(--accent-on)`), never word-by-word karaoke.
 
-## Spotlight-Zoom Proof Card Math (No Clipping!)
+## Spotlight-Zoom Proof Card Math (`prep_assets.py spotlight`)
 
-When spotlighting a specific metric inside a real screenshot:
-1. Convert raw PNG screenshots `> 2 MB` to crisp JPEG (`-q:v 2`) so HyperFrames inlines them with zero bundle warnings.
-2. Size the `.s2-zoom` container to the screenshot's **exact native aspect ratio** (e.g., `952 × 595px` for `16:10`), NOT `object-fit: cover` — otherwise the target corner can shift out of frame.
-3. Measure the exact `(left%, top%, width%, height%)` of the proof region on the native image, center the radial dark vignette (`rgba(10,12,18,0.82)`) and `.s2-focus-ring` over that exact box, and set `transform-origin` slightly past the box toward the outer corner so scaling `2.1–2.4x` brings the highlighted number cleanly into focus while dimming unrelated/private rows.
+Never eyeball spotlight zoom percentages or set `object-fit: cover` on `.s2-zoom img` (which shifts corners out of frame and fails `lint_project.py`). Use `scripts/prep_assets.py` instead:
+
+1. **Optimize large screenshots (`< 2 MB`):**
+   ```bash
+   python3 <SKILL>/scripts/prep_assets.py image raw_proof.png --out proof.jpg --max-mb 2.0 --quality 2
+   ```
+2. **Compute exact native-aspect spotlight geometry:**
+   ```bash
+   python3 <SKILL>/scripts/prep_assets.py spotlight proof.jpg \
+     --box 1200,140,180,68 --unit px --card-width 952 --scale 2.2
+   ```
+   What `prep_assets.py spotlight` calculates and prints as JSON (which drops directly into `beat.spotlight` in `storyboard.json`, plus a `css_snippet`):
+   - **Exact native-aspect container height:** `height = round(card_width * img_h / img_w)` (e.g., `952 × 595px` for `16:10`).
+   - **Focus ring coordinates:** exact `focus_ring: {left, top, width, height}` percentages for `.s2-focus-ring`.
+   - **Centered radial vignette:** `vignette: {cx, cy, rx, ry, background}` radial gradient (`rgba(10, 12, 18, 0)` → `0.82`) dimming unrelated or private rows.
+   - **Safe outer-corner-biased `transform_origin`:** Biased slightly past the proof box center toward the outer edge and mathematically clamped to `p' = S*p - (S - 1)*o` within `[4%, 96%]` so scaling `2.1–2.4x` never clips the highlighted proof box or pulls screenshot edges inside the frame.
 
 ## Universal 4-Second End Card (TikTok / X / Threads / Reels)
 
-- Clean blueprint grid + centered Figma-bordered white card (`width: 860px`) with `.figma-tag`, bold headline (`Follow for more`), solid `--accent` handle pill (`your_handle` — no platform-specific icon or comment-bait CTA), and a warm closing line (`Thanks for watching`).
-- Holds for **4.00 seconds (120 frames)** while the ducked music track swells smoothly and fades out over the final 1.1 seconds.
+- Theme-aware blueprint grid + centered Figma-bordered card (`.endcard-box`, `width: 860px`, `background: var(--card)`) with `.figma-tag`, bold headline (`Follow for more`), solid `--accent` handle pill (`your_handle` — no platform-specific icon or comment-bait CTA), and warm closing line (`Thanks for watching`).
+- Holds for **4.00 seconds (120 frames)** while the ducked music track swells smoothly and fades out over the final `1.1s`.

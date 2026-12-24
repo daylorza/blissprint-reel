@@ -7,10 +7,11 @@ const cues = [
   [240, 330, 'full',  'Deliver your takeaway line',     'takeaway'],
 ];
 
-function addCaptions(timeline, container, duration) {
+function addCaptions(timeline, container, duration, fps = 30) {
+  if (!Array.isArray(cues) || !container) return;
   cues.forEach(([sf, ef, slot, text, accent]) => {
-    const start = sf / 30;
-    const end = Math.min(duration, ef / 30);
+    const start = sf / fps;
+    const end = Math.min(duration, ef / fps);
     if (start >= duration) return;
     if (start < 0 || end <= start) throw Error(`Invalid caption range: ${sf}..${ef}`);
 
