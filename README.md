@@ -14,6 +14,30 @@ No paid APIs. No cloud uploads. Zero external Python dependencies. Works across 
 
 ---
 
+## Style Showcase
+
+Every frame below is rendered directly from Blissprint Reel's HyperFrames templates using `scripts/scaffold.py`, `scripts/build_storyboard.py`, and `scripts/color_tokens.py`.
+
+### Themes, 1-Hex Brand Accents & Presenter Modes
+
+![Blissprint Reel themes, single-hex accent rebranding, and presenter modes](assets/previews/themes-and-accents.jpg)
+
+*Left to right: (1) Light Blueprint `#0D99FF` (`--theme light --accent "#0D99FF" --mode raw-pip`), (2) Dark Blueprint `#7C3AED` Purple (`--theme dark --accent "#7C3AED" --mode raw-pip`), (3) Light Blueprint `#10B981` Emerald Dark Prompt Window (`--theme light --accent "#10B981" --mode raw-pip`), (4) Dark Blueprint `#F97316` Orange voiceover-only Takeaway card (`--theme dark --accent "#F97316" --mode faceless`).*
+
+### Light Blueprint — 4-Beat Talking-Head Progression (`--theme light --preset tight`)
+
+![Light Blueprint 4-beat talking-head progression: Hero, Spotlight Proof, Dark Prompt Window, Universal 4s End Card](assets/previews/light-blueprint-beats.jpg)
+
+*Left to right: Hero Product Card + PIP (`hero`), Spotlight Proof Zoom with native-aspect radial vignette & focus ring (`spotlight`), Dark Typing Prompt Window + PIP (`prompt`), and the Universal 4-second End Card (`endcard`).*
+
+### Dark Blueprint Faceless — 4-Beat Voiceover & B-Roll Progression (`--theme dark --accent "#7C3AED" --mode faceless`)
+
+![Dark Blueprint Faceless 4-beat progression: Workspace, Native Connector Diagram, B-Roll Screen Recording, Metrics and Receipt](assets/previews/dark-faceless-beats.jpg)
+
+*Left to right: Workspace + Live Green-Dot Status Pill (`workspace`), Native Connector Diagram (`connector`), Muted 30fps CFR B-Roll Screen-Recording Card (`broll`, `.fit-contain`), and Metrics + Receipt Payoff (`metrics_receipt`) in tall `952×972px` faceless cards with `.slot-below` captions.*
+
+---
+
 ## Customization
 
 Every visual, pacing, presenter, and audio lever is configurable via CLI flags, `storyboard.json`, or workspace defaults (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`):
@@ -51,6 +75,46 @@ python3 scripts/color_tokens.py --accent "#F97316" --theme dark --format css
 
 ---
 
+## Example Prompts
+
+Copy, paste, and swap in your own file paths, metrics, accent hex, and handle.
+
+### Quick Start & Themes
+
+- **Classic Light Blueprint (25s Talking-Head + Proof Spotlight + Music):**
+  `"Edit ~/Desktop/demo.mp4 with blissprint-reel, tight 25s cut at 1.0x voice speed, spotlight the 10k users metric in proof.png, mix ~/Music/track.mp3 as warm ducked background music, and close with the 4s universal end card for @your_handle."`
+- **Dark Blueprint + Purple 1-Hex Rebrand (`#7C3AED`):**
+  `"Use blissprint-reel on ~/Desktop/launch.mp4 with --theme dark and --accent #7C3AED purple across the whole reel. Keep the cut under 28s, generate a macOS cutout matte over the dark grid, and verify the final MP4."`
+- **Emerald / Orange Brand Color + Cross-Platform `--mode raw-pip` (Windows / Linux / No Cutout):**
+  `"Create a blissprint-reel from ~/Videos/take.mp4 using --theme light, --accent #10B981 emerald (or #F97316 orange), and --mode raw-pip so my camera sits cleanly inside a rounded bordered PIP box without needing Apple Vision."`
+
+### Faceless & B-Roll Reels
+
+- **Faceless / Voiceover-Only Reel (No Camera Required):**
+  `"Turn ~/Downloads/voice_memo.m4a and my screenshots (hero.png, dashboard.png, receipt.png) into a Dark Blueprint faceless blissprint-reel (--mode faceless, --audio-only). Use tall centered cards, auto-generated kinetic pill captions, and close with a bold takeaway card before the 4s end card."`
+- **Screen-Recording / B-Roll Showcase (1.5x Visual Speed, 1.0x Voice):**
+  `"Make a blissprint-reel from narration.wav and ~/Desktop/screenrec.mov. Normalize the screen recording with prep_assets.py broll to muted 30fps CFR at 1.5x visual speed inside a macOS window card (.fit-contain), keep my voice at 1.0x, and show the real result in a metrics_receipt card."`
+- **Privacy-Safe Metric Spotlight:**
+  `"Edit ~/Desktop/inbox_demo.mp4 with blissprint-reel. Run prep_assets.py spotlight on inbox_screenshot.png to zoom cleanly onto the 4,200 unread count while dimming private emails and addresses in the surrounding rows."`
+
+### Deep Explainers & Storyboards
+
+- **Deep 50-Second Technical Architecture Walkthrough (`--preset deep`):**
+  `"Build a 50-second deep blissprint-reel (--preset deep) from walkthrough.mp4 in Dark Blueprint. Include a Native Connector Diagram (Agent -> MCP -> Postgres), a typed Dark Prompt Window with filter chips, a muted B-roll terminal clip, and a 3-point advantages checklist."`
+- **Zero-Asset Procedural UI SFX + Custom End Card:**
+  `"Edit ~/Desktop/tip.mp4 with blissprint-reel, enable subtle procedural UI SFX (--auto-sfx-from storyboard.json) on major scene cuts only, and customize the 4s end card to tag 'Weekly AI Builds', title 'Save & follow', handle '@your_handle', thanks 'See you in the next one'."`
+- **Declarative `storyboard.json` + Fast Draft Preview Before Final Render:**
+  `"Draft a v1 storyboard.json for ~/Desktop/feature.mp4 with blissprint-reel, compile it with scaffold.py --storyboard, run lint_project.py, and render a quick draft with render.sh --fast-preview first so I can review pacing before the full high-quality render."`
+
+### Fast Iteration & Audio Revisions
+
+- **Lossless Audio-Only Revision (Zero Re-Render Time):**
+  `"The visuals in out/demo-v01.mp4 look great, just lower the background music slightly (--music-vol 0.38) and nudge my vocal gain to -2.5 dB. Mix a fresh mix_v02.wav and use remux_audio.py to create out/demo-v02.mp4 losslessly without re-rendering HyperFrames, then re-run verify.py."`
+- **Clean Multi-Layer Line Removal:**
+  `"Cut the last off-topic sentence from my blissprint-reel project — strip it from cuts.json, re-run cut_and_audit.py and analyze_cuts.py --audit-joins, regenerate captions.js, and bump to a fresh v02 project folder."`
+
+---
+
 ## Install (Works With Any Agent)
 
 ### Option 1: One-Command Install (Claude Code, Codex, Antigravity/Gemini, Cursor, etc.)
@@ -66,7 +130,7 @@ Copy or symlink the `blissprint-reel/` folder into your agent's skills directory
 - **Project-local (shared via Git):** `.agents/skills/blissprint-reel`
 
 ### Option 3: One-Paste Setup Prompt (Beginners / Any Coding Agent)
-Copy and paste [SETUP_PROMPT.txt](SETUP_PROMPT.txt) into your AI coding agent.
+Copy and paste [SETUP_PROMPT.md](SETUP_PROMPT.md) into your AI coding agent.
 
 ### Option 4: Web LLMs (ChatGPT, Claude.ai, Gemini Web)
 Zip the `blissprint-reel/` folder and upload it (or paste `SKILL.md` + `references/storyboard-schema.md`) with your transcript and asset list to generate a complete `storyboard.json` or `index.html`/`window.css`/`captions.js` bundle.
@@ -86,10 +150,3 @@ Run the zero-asset end-to-end self-test anytime:
 ```bash
 python3 scripts/smoke_test.py
 ```
-
-## Example Prompts
-
-- **Light Talking-Head (Tight 25s):** `"Edit ~/Desktop/demo.mp4 with blissprint-reel, tight 25s cut, spotlight the 10k users metric in proof.png, add subtle procedural UI SFX, use ~/Music/track.mp3 as background music, handle @your_handle."`
-- **Dark Blueprint Faceless + Screen Recording:** `"Turn voiceover.wav and screenrec.mov into a Dark Blueprint faceless blissprint-reel with --accent #7C3AED purple. Speed up the silent screen recording 2x inside a B-roll card, keep my voice at 1.0x, and close with a bold takeaway card + 4s end card."`
-- **Deep Technical Walkthrough (50s):** `"Make a 50-second deep blissprint-reel from walkthrough.mp4 with Dark Blueprint theme, connector diagram, typed prompt window, two muted screen-recording clips, and warm ducked music."`
-- **Cross-Platform Custom Brand:** `"Use blissprint-reel with --theme light, --accent #10B981 emerald, and --mode raw-pip (rounded camera box) instead of a cutout."`
